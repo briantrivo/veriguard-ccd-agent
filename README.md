@@ -5,6 +5,8 @@
 `VeriGuard CCD` turns anonymous, unaccountable AI agents into **Verified, Policy-Governed, x402-Paying Economic Actors** powered by **Concordium Zero-Knowledge Proofs**, **CIS-8004 / ERC-8004 Agent Cards**, **Fee-Sponsored x402 Payments**, and **MCP / A2A interoperability**.
 
 Live Interactive Console (GitHub Pages): `https://briantrivo.github.io/veriguard-ccd-agent/`
+Submission Pack: [ENCODE_SUBMISSION_PACK.md](./ENCODE_SUBMISSION_PACK.md)
+1080p Narrated Demo Video (`76.21s`, MP4): [demo/veriguard_ccd_demo_1080p.mp4](./demo/veriguard_ccd_demo_1080p.mp4) (rendered via `python demo/build_demo_video.py`)
 
 ---
 

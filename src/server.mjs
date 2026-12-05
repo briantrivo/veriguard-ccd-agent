@@ -182,10 +182,14 @@ export function createApp({ fetchImpl = globalThis.fetch, baseUrl = "http://loca
   return { server, concordiumClient, zkpVerifier, registry, x402Gateway, mcpHandler };
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const argvPath = process.argv[1] ? path.resolve(process.argv[1]) : "";
+const modulePath = fileURLToPath(import.meta.url);
+const isMain =
+  Boolean(argvPath) &&
+  (process.platform === "win32" ? argvPath.toLowerCase() === modulePath.toLowerCase() : argvPath === modulePath);
 if (isMain) {
   const port = Number(process.env.PORT || 8787);
-  const { server } = createApp();
+  const { server } = createApp({ baseUrl: process.env.BASE_URL || `http://localhost:${port}` });
   server.listen(port, () => {
     console.log(`VeriGuard CCD running on http://localhost:${port}`);
   });
