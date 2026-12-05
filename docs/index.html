@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriGuard CCD — Concordium Trusted Agents Console</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0e1628;
+      --panel-2: #121d33;
+      --border: #1e2d4d;
+      --text: #e6eefc;
+      --muted: #8ea3c7;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #0f1f3d 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .shield {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      display: grid; place-items: center; font-weight: 800; color: #04101f;
+    }
+    h1 { font-size: 18px; margin: 0; letter-spacing: -0.02em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 11px; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel);
+      font-family: var(--mono); color: var(--accent);
+    }
+    .pill.ok { color: var(--emerald); border-color: rgba(16,185,129,0.4); }
+    .pill.warn { color: var(--amber); border-color: rgba(245,158,11,0.4); }
+    main { max-width: 1220px; margin: 0 auto; padding: 24px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    }
+    .tab-btn.active { background: #172847; color: var(--text); border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card h2 { margin: 0; font-size: 15px; display: flex; align-items: center; justify-content: space-between; }
+    .step-tag {
+      font-family: var(--mono); font-size: 11px; color: var(--accent);
+      background: rgba(56,189,248,0.1); padding: 2px 8px; border-radius: 6px;
+    }
+    label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select {
+      width: 100%; background: var(--panel-2); border: 1px solid var(--border);
+      color: var(--text); padding: 9px 11px; border-radius: 8px; font-family: var(--mono); font-size: 12px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button.action {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff;
+      border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    button.action.secondary { background: #1e2d4d; color: var(--text); border: 1px solid #2b416d; }
+    button.action.danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    button.action.success { background: linear-gradient(135deg, #059669, #10b981); }
+    pre {
+      margin: 0; background: #050911; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-family: var(--mono); font-size: 11.5px; line-height: 1.45;
+      color: #c9d8f2; overflow-x: auto; max-height: 280px; overflow-y: auto;
+    }
+    .kv { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px dashed #1c2944; padding-bottom: 6px; }
+    .kv span:first-child { color: var(--muted); }
+    .kv span:last-child { font-family: var(--mono); }
+    .hidden { display: none; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .roadmap-item { border-left: 3px solid var(--accent); padding-left: 14px; margin-bottom: 14px; }
+    .roadmap-item h3 { margin: 0 0 4px; font-size: 14px; color: var(--emerald); }
+    .roadmap-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="shield">VG</div>
+      <div>
+        <h1>VeriGuard CCD — Trusted Agents Control Plane</h1>
+        <div class="sub">Verified by Concordium ZKP + CIS-8004 / ERC-8004 + x402 Sponsored Testnet + MCP / A2A</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span id="modeBadge" class="pill">Mode: Detecting...</span>
+      <span id="testnetBadge" class="pill warn">Concordium Testnet: Checking...</span>
+      <span id="reputationBadge" class="pill ok">Agent Reputation: 100</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('console', this)">Interactive Agent Console</button>
+      <button class="tab-btn" onclick="switchTab('mcp', this)">MCP & A2A Inspector</button>
+      <button class="tab-btn" onclick="switchTab('roadmap', this)">Mainnet Transition Roadmap</button>
+    </div>
+
+    <section id="tab-console">
+      <div class="grid">
+        <!-- Step 1: Verified by Concordium ZKP Badge -->
+        <div class="card">
+          <h2>1. Human Accountability ZKP <span class="step-tag">Verified by Concordium</span></h2>
+          <div class="kv"><span>Privacy Guarantee</span><span>Zero PII Disclosed</span></div>
+          <div>
+            <label>Agent Concordium DID</label>
+            <input id="inpDid" value="did:ccd:testnet:4AuT5RRm6FR76k2fW1J2c8Z9Y4kPqM7nB3rVxL2sT8wQpZ9xN1" />
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label>Jurisdiction</label>
+              <select id="inpCountry">
+                <option value="VN">VN (Non-sanctioned)</option>
+                <option value="DE">DE (EU eIDAS)</option>
+                <option value="US">US (Compliant)</option>
+                <option value="KP">KP (Sanctioned — Test Block)</option>
+              </select>
+            </div>
+            <div style="flex:1">
+              <label>Age Proof</label>
+              <select id="inpAge">
+                <option value="true">ageOver18 = true</option>
+                <option value="false">ageOver18 = false (Block)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <button class="action" onclick="runZkpVerify()">Verify ZKP Statement</button>
+            <button class="action secondary" onclick="runRefreshTestnet()">Ping Concordium Testnet</button>
+          </div>
+          <pre id="outZkp">Click "Verify ZKP Statement" to validate the human-backed Concordium proof without exposing PII.</pre>
+        </div>
+
+        <!-- Step 2: CIS-8004 / ERC-8004 Agent Registry -->
+        <div class="card">
+          <h2>2. CIS-8004 Agent Card Registry <span class="step-tag">ERC-8004 Bridge</span></h2>
+          <div class="kv"><span>Registry Standard</span><span>CIS-8004 &amp; ERC-8004 v1</span></div>
+          <div>
+            <label>Agent Display Name</label>
+            <input id="inpName" value="OhanaSentinel-CCD" />
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label>Per-Tx Cap (microCCD)</label>
+              <input id="inpPerTxCap" type="number" value="500000" />
+            </div>
+            <div style="flex:1">
+              <label>Daily Cap (microCCD)</label>
+              <input id="inpDailyCap" type="number" value="2000000" />
+            </div>
+          </div>
+          <div class="row">
+            <button class="action" onclick="runRegisterOrResolve()">Resolve / Register Agent Card</button>
+            <button class="action danger" onclick="runRevokeAgent()">Simulate Revoke</button>
+          </div>
+          <pre id="outRegistry">Ready to resolve CIS-8004 &amp; ERC-8004 metadata + SHA-256 card integrity hash.</pre>
+        </div>
+
+        <!-- Step 3: x402 Sponsored Payment Gateway -->
+        <div class="card">
+          <h2>3. x402 Sponsored Testnet Gateway <span class="step-tag">HTTP 402 -> 200</span></h2>
+          <div class="kv"><span>Endpoint Price</span><span>25,000 microCCD (Fee Sponsored)</span></div>
+          <div class="kv"><span>Live Network Probe</span><span id="liveIdpSummary">Fetching IdP list...</span></div>
+          <div class="row">
+            <button class="action secondary" onclick="runX402Challenge()">1) Hit Unpaid API (402)</button>
+            <button class="action success" onclick="runX402Paid(25000, false)">2) Pay Sponsored x402 (200)</button>
+          </div>
+          <div class="row">
+            <button class="action danger" onclick="runX402Unverified()">Test Unverified Blocked (403)</button>
+            <button class="action danger" onclick="runX402Paid(900000, false)">Test Cap Exceeded (403)</button>
+            <button class="action danger" onclick="runX402Paid(25000, true)">Test Replay Blocked (409)</button>
+          </div>
+          <pre id="outX402">Run step 1 -> step 2 or trigger guardrail tests to inspect x402 receipts and CCDExplorer links.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-mcp" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>MCP JSON-RPC 2.0 Tool Runner <span class="step-tag">POST /mcp</span></h2>
+          <label>Select MCP Tool</label>
+          <select id="inpMcpTool">
+            <option value="inspect_concordium_testnet_status">inspect_concordium_testnet_status</option>
+            <option value="resolve_cis8004_agent_card">resolve_cis8004_agent_card</option>
+            <option value="execute_x402_sponsored_payment">execute_x402_sponsored_payment</option>
+          </select>
+          <div class="row">
+            <button class="action" onclick="runMcpCall()">Execute MCP tools/call</button>
+            <button class="action secondary" onclick="runA2AInspect()">Inspect /.well-known/agent.json</button>
+          </div>
+          <pre id="outMcp">Ready to execute JSON-RPC 2.0 MCP tools or fetch A2A capability card.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-roadmap" class="hidden">
+      <div class="card">
+        <h2>Mainnet Transition &amp; 75M CCD Grants Roadmap</h2>
+        <div class="roadmap-item">
+          <h3>Phase 1 — Testnet &amp; Hackathon Validation (Current)</h3>
+          <p>Verified-by-Concordium ZKP statement check, CIS-8004 + ERC-8004 metadata binding, fee-sponsored x402 gateway with replay/cap enforcement, MCP JSON-RPC tools, and live Concordium Testnet wallet-proxy telemetry.</p>
+        </div>
+        <div class="roadmap-item">
+          <h3>Phase 2 — On-Chain CIS-8004 Smart Contract &amp; PLT Stablecoin Rail</h3>
+          <p>Deploy Rust Concordium CIS-8004 registry contract on Mainnet, bind real Concordium Web3 ID proofs from EU/eIDAS Identity Providers, and settle x402 charges in Concordium Protocol-Level Tokens (PLT EUR/USD stablecoins).</p>
+        </div>
+        <div class="roadmap-item">
+          <h3>Phase 3 — Cross-Chain Bridge (Solana / Base x402 -> Concordium Accountability)</h3>
+          <p>Allow existing Solana/EVM agents to attach a non-custodial Concordium ZKP Badge to high-value x402 calls and unlock tiered enterprise merchant SLAs funded via Concordium Grants milestones.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const isLocalBackend = location.protocol.startsWith("http") && (location.hostname === "localhost" || location.hostname === "127.0.0.1");
+    const SANCTIONED = new Set(["KP", "IR", "SY", "CU"]);
+    let lastNonce = null;
+    let localReputation = 100;
+    let localSpent = 0;
+    let localRevoked = false;
+    let cachedLiveTestnet = null;
+
+    function switchTab(id, btn) {
+      document.querySelectorAll("section[id^='tab-']").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + id).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function pseudoHash(str) {
+      let h1 = 0x811c9dc5;
+      let out = "";
+      for (let round = 0; round < 8; round++) {
+        let h = h1 ^ (round * 0x9e3779b1);
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        out += (h >>> 0).toString(16).padStart(8, "0");
+      }
+      return out;
+    }
+
+    async function runRefreshTestnet() {
+      const badge = document.getElementById("testnetBadge");
+      const idpEl = document.getElementById("liveIdpSummary");
+      document.getElementById("modeBadge").textContent = isLocalBackend ? "Mode: Local API + Live Testnet" : "Mode: GitHub Pages Interactive + Live Testnet";
+      try {
+        if (isLocalBackend) {
+          const r = await fetch("/api/testnet/status");
+          const data = await r.json();
+          cachedLiveTestnet = data;
+          badge.textContent = data.live ? `Concordium Testnet: LIVE (${data.identityProviders.length} IdPs)` : "Concordium Testnet: Fallback";
+          badge.className = data.live ? "pill ok" : "pill warn";
+          idpEl.textContent = data.identityProviders.map(x => x.name).join(", ");
+          return data;
+        }
+        const [ipRes, globRes] = await Promise.all([
+          fetch("https://wallet-proxy.testnet.concordium.com/v1/ip_info"),
+          fetch("https://wallet-proxy.testnet.concordium.com/v0/global")
+        ]);
+        const ips = await ipRes.json();
+        const glob = await globRes.json();
+        cachedLiveTestnet = {
+          network: "concordium:testnet",
+          live: true,
+          source: "https://wallet-proxy.testnet.concordium.com",
+          identityProviders: ips.map(e => ({ ipIdentity: e.ipInfo?.ipIdentity, name: e.ipInfo?.ipDescription?.name })),
+          hasBulletproofGenerators: Boolean(glob?.value?.bulletproofGenerators)
+        };
+        badge.textContent = `Concordium Testnet: LIVE (${ips.length} IdP)`;
+        badge.className = "pill ok";
+        idpEl.textContent = cachedLiveTestnet.identityProviders.map(x => x.name).join(", ");
+        return cachedLiveTestnet;
+      } catch (err) {
+        badge.textContent = "Concordium Testnet: Offline Simulator";
+        idpEl.textContent = "Interactive Simulator Active";
+        return { network: "concordium:testnet", live: false, error: err.message };
+      }
+    }
+
+    async function runZkpVerify() {
+      const agentDid = document.getElementById("inpDid").value.trim();
+      const country = document.getElementById("inpCountry").value;
+      const ageOver18 = document.getElementById("inpAge").value === "true";
+      const accountAddress = agentDid.split(":").pop();
+
+      if (isLocalBackend) {
+        const res = await fetch("/api/zkp/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ agentDid, accountAddress, jurisdictionCode: country, ageOver18 })
+        });
+        const data = await res.json();
+        document.getElementById("outZkp").textContent = JSON.stringify(data, null, 2);
+        return;
+      }
+
+      const valid = ageOver18 && !SANCTIONED.has(country) && agentDid.startsWith("did:ccd:");
+      const result = {
+        verification: {
+          valid,
+          badge: valid ? "verified-by-concordium" : "unverified",
+          agentDid,
+          piiDisclosed: false,
+          reasons: valid ? [] : [
+            !ageOver18 ? "Failed ZKP statement: ageOver18 must be true" : `Restricted jurisdiction: ${country}`
+          ]
+        },
+        commitmentHash: pseudoHash(`${agentDid}:${country}:${ageOver18}`)
+      };
+      document.getElementById("outZkp").textContent = JSON.stringify(result, null, 2);
+    }
+
+    async function runRegisterOrResolve() {
+      const agentDid = document.getElementById("inpDid").value.trim();
+      const name = document.getElementById("inpName").value.trim();
+      const maxPerTxMicroCcd = Number(document.getElementById("inpPerTxCap").value);
+      const dailyCapMicroCcd = Number(document.getElementById("inpDailyCap").value);
+      const country = document.getElementById("inpCountry").value;
+      const ageOver18 = document.getElementById("inpAge").value === "true";
+      const accountAddress = agentDid.split(":").pop();
+      localRevoked = false;
+
+      if (isLocalBackend) {
+        const res = await fetch("/api/agents/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name, agentDid, accountAddress, jurisdictionCode: country, ageOver18,
+            spendPolicy: { maxPerTxMicroCcd, dailyCapMicroCcd }
+          })
+        });
+        const data = await res.json();
+        document.getElementById("outRegistry").textContent = JSON.stringify(data, null, 2);
+        return;
+      }
+
+      if (SANCTIONED.has(country) || !ageOver18) {
+        document.getElementById("outRegistry").textContent = JSON.stringify({ ok: false, error: "ZKP verification failed prior to CIS-8004 minting" }, null, 2);
+        return;
+      }
+      const card = {
+        ok: true,
+        agent: {
+          standard: "CIS-8004/ERC-8004-Bridge",
+          agentId: "cis8004:testnet:1",
+          erc8004Handle: "eip155:1:erc8004/1",
+          name, agentDid,
+          zkpBadge: { status: "verified-by-concordium", piiDisclosed: false },
+          spendPolicy: { maxPerTxMicroCcd, dailyCapMicroCcd },
+          cardHash: pseudoHash(`${name}:${agentDid}`),
+          reputationScore: localReputation,
+          status: "active"
+        }
+      };
+      document.getElementById("outRegistry").textContent = JSON.stringify(card, null, 2);
+    }
+
+    async function runRevokeAgent() {
+      const agentDid = document.getElementById("inpDid").value.trim();
+      localRevoked = true;
+      if (isLocalBackend) {
+        const res = await fetch("/api/agents/revoke", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ agentDid })
+        });
+        document.getElementById("outRegistry").textContent = JSON.stringify(await res.json(), null, 2);
+        return;
+      }
+      document.getElementById("outRegistry").textContent = JSON.stringify({ revoked: true, agentDid, status: "revoked" }, null, 2);
+    }
+
+    async function runX402Challenge() {
+      if (isLocalBackend) {
+        const res = await fetch("/api/protected/market-intel");
+        const data = await res.json();
+        lastNonce = data.paymentRequired?.nonce || null;
+        document.getElementById("outX402").textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+        return;
+      }
+      lastNonce = pseudoHash(String(Date.now())).slice(0, 24);
+      document.getElementById("outX402").textContent = `HTTP 402 Payment Required\n` + JSON.stringify({
+        paymentRequired: {
+          x402Version: 1,
+          scheme: "exact-sponsored",
+          network: "concordium:testnet",
+          asset: "CCD",
+          sponsoredFee: true,
+          maxAmountMicroCcd: 25000,
+          requiredBadge: "verified-by-concordium",
+          nonce: lastNonce
+        }
+      }, null, 2);
+    }
+
+    async function runX402Paid(amount, forceReplay) {
+      const agentDid = document.getElementById("inpDid").value.trim();
+      const nonce = forceReplay && lastNonce ? lastNonce : pseudoHash(Math.random() + ":" + Date.now()).slice(0, 24);
+      if (!forceReplay) lastNonce = nonce;
+
+      if (isLocalBackend) {
+        const res = await fetch("/api/protected/market-intel", {
+          headers: {
+            "X-AGENT-DID": agentDid,
+            "X-PAYMENT": JSON.stringify({ nonce, amountMicroCcd: amount, sponsoredFee: true })
+          }
+        });
+        const data = await res.json();
+        if (data.agentReputation) document.getElementById("reputationBadge").textContent = `Agent Reputation: ${data.agentReputation}`;
+        document.getElementById("outX402").textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+        return;
+      }
+
+      const maxPerTx = Number(document.getElementById("inpPerTxCap").value);
+      const dailyCap = Number(document.getElementById("inpDailyCap").value);
+      if (localRevoked) {
+        document.getElementById("outX402").textContent = `HTTP 403 Forbidden\n` + JSON.stringify({ error: "Verified-by-Concordium badge revoked" }, null, 2);
+        return;
+      }
+      if (forceReplay) {
+        document.getElementById("outX402").textContent = `HTTP 409 Conflict\n` + JSON.stringify({ error: `Replay detected: nonce ${nonce} already settled` }, null, 2);
+        return;
+      }
+      if (amount > maxPerTx || localSpent + amount > dailyCap) {
+        document.getElementById("outX402").textContent = `HTTP 403 Forbidden\n` + JSON.stringify({ error: `Spend cap exceeded (${amount} > ${maxPerTx} microCCD)` }, null, 2);
+        return;
+      }
+      localSpent += amount;
+      localReputation += 5;
+      const txHash = pseudoHash(`${agentDid}:${nonce}:${amount}`);
+      document.getElementById("reputationBadge").textContent = `Agent Reputation: ${localReputation}`;
+      document.getElementById("outX402").textContent = `HTTP 200 OK (X-PAYMENT-RESPONSE Issued)\n` + JSON.stringify({
+        access: "granted",
+        receipt: {
+          settled: true,
+          network: "concordium:testnet",
+          sponsoredFee: true,
+          amountMicroCcd: amount,
+          nonce,
+          txHash,
+          ccdExplorerUrl: `https://ccdexplorer.io/testnet/transaction/${txHash}`,
+          newReputationScore: localReputation
+        }
+      }, null, 2);
+    }
+
+    async function runX402Unverified() {
+      if (isLocalBackend) {
+        const res = await fetch("/api/protected/market-intel", {
+          headers: {
+            "X-AGENT-DID": "did:ccd:testnet:UnverifiedRogueBot",
+            "X-PAYMENT": JSON.stringify({ nonce: "rogue-" + Date.now(), amountMicroCcd: 25000 })
+          }
+        });
+        document.getElementById("outX402").textContent = `HTTP ${res.status}\n` + JSON.stringify(await res.json(), null, 2);
+        return;
+      }
+      document.getElementById("outX402").textContent = `HTTP 403 Forbidden\n` + JSON.stringify({ error: "Unregistered agent did:ccd:testnet:UnverifiedRogueBot lacks CIS-8004 + ZKP badge" }, null, 2);
+    }
+
+    async function runMcpCall() {
+      const tool = document.getElementById("inpMcpTool").value;
+      const agentDid = document.getElementById("inpDid").value.trim();
+      const args = tool === "resolve_cis8004_agent_card" ? { agentDid }
+        : tool === "execute_x402_sponsored_payment" ? { agentDid, amountMicroCcd: 25000, nonce: "mcp-" + Date.now() }
+        : {};
+      if (isLocalBackend) {
+        const res = await fetch("/mcp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: tool, arguments: args } })
+        });
+        document.getElementById("outMcp").textContent = JSON.stringify(await res.json(), null, 2);
+        return;
+      }
+      document.getElementById("outMcp").textContent = JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        result: { tool, simulatedOnPages: true, testnet: cachedLiveTestnet }
+      }, null, 2);
+    }
+
+    async function runA2AInspect() {
+      if (isLocalBackend) {
+        const res = await fetch("/.well-known/agent.json");
+        document.getElementById("outMcp").textContent = JSON.stringify(await res.json(), null, 2);
+        return;
+      }
+      document.getElementById("outMcp").textContent = JSON.stringify({
+        protocolVersion: "0.3.0",
+        name: document.getElementById("inpName").value,
+        authentication: { schemes: ["ConcordiumZKP", "x402-Sponsored-CCD"], did: document.getElementById("inpDid").value }
+      }, null, 2);
+    }
+
+    runRefreshTestnet();
+  </script>
+</body>
+</html>

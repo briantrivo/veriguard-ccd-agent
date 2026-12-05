@@ -1,0 +1,25 @@
+{
+  "name": "veriguard-ccd-agent",
+  "version": "1.0.0",
+  "description": "VeriGuard CCD: Concordium Verified-by-ZKP Accountability, CIS-8004 / ERC-8004 Agent Registry, x402 Sponsored Testnet Gateway, and MCP/A2A Server",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "concordium",
+    "cis-8004",
+    "erc-8004",
+    "x402",
+    "zkp",
+    "mcp",
+    "a2a",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
