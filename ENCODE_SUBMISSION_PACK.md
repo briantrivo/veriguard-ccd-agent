@@ -1,17 +1,18 @@
 # VeriGuard CCD — Encode Club Concordium Trusted Agents Hackathon Submission Pack
 
-> **Status:** Code, Tests (10/10 PASS), Live GitHub Pages, and 1080p Narrated Demo Video (`76.21s`) are READY. Pending human browser login for YouTube Studio public upload, Concordium Browser Wallet Testnet TX (`CCDExplorer` link), and Encode Club portal submission.
+> **Status:** Code, Tests (10/10 PASS), Live GitHub Pages (`HTTP 200`), 1080p Narrated Demo Video on YouTube (`https://youtu.be/x4wY4eoYc38`, `oEmbed HTTP 200`), and Encode Club Project (`VeriGuard CCD`, join code `fd525a8c`) are READY. Checkpoint 2/2 Final Submissions form is filled and paused awaiting mandatory `CCDScan` / `CCDExplorer` Testnet link.
 
 ---
 
 ## 1. Project Identity & Links
 - **Project Name:** VeriGuard CCD
+- **Encode Club Project Page:** `https://www.encodeclub.com/my-programmes/concordium-trusted-agents-hackathon` (join code `fd525a8c`)
 - **Tagline:** Privacy-Preserving ZKP Accountability, CIS-8004 Reputation & Sponsored x402 Payment Gateway for Autonomous AI Agents on Concordium
 - **Public GitHub Repo:** `https://github.com/briantrivo/veriguard-ccd-agent`
 - **Live Interactive Web Demo (GitHub Pages):** `https://briantrivo.github.io/veriguard-ccd-agent/`
-- **Local Demo Video Artifact (`1920x1080`, `76.21s`, `2.64 MB`, English voiceover):** `demo/veriguard_ccd_demo_1080p.mp4`
-- **Public Video Link (pending YouTube Studio account switch / upload):** `[PENDING_YOUTUBE_UPLOAD]`
-- **CCDExplorer Link (pending Concordium Wallet Testnet TX):** `[PENDING_CONCORDIUM_WALLET_TX]`
+- **Public YouTube Demo Video (`1920x1080`, `76.21s`, verified `oEmbed HTTP 200`):** `https://youtu.be/x4wY4eoYc38` (`https://www.youtube.com/watch?v=x4wY4eoYc38`)
+- **Local Demo Video Artifact:** `demo/veriguard_ccd_demo_1080p.mp4`
+- **CCDExplorer / CCDScan Testnet Link (Required on Encode Checkpoint 2):** `[PENDING_CONCORDIUM_WALLET_TX]`
 
 ---
 
