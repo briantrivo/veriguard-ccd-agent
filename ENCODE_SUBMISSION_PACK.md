@@ -1,18 +1,20 @@
 # VeriGuard CCD — Encode Club Concordium Trusted Agents Hackathon Submission Pack
 
-> **Status:** Code, Tests (10/10 PASS), Live GitHub Pages (`HTTP 200`), 1080p Narrated Demo Video on YouTube (`https://youtu.be/x4wY4eoYc38`, `oEmbed HTTP 200`), and Encode Club Project (`VeriGuard CCD`, join code `fd525a8c`) are READY. Checkpoint 2/2 Final Submissions form is filled and paused awaiting mandatory `CCDScan` / `CCDExplorer` Testnet link.
+> **Status:** **SUBMITTED (`Checkpoint 2/2: Final Submissions`)** on Encode Club (`View / Edit Submission` confirmed `2026-12-05`). Code, Tests (10/10 PASS), Live GitHub Pages (`HTTP 200`), 1080p Narrated Demo Video on YouTube (`https://youtu.be/x4wY4eoYc38`), and finalized Concordium Testnet account & memo transaction (`HTTP 200` on CCDExplorer) are all verified and live.
 
 ---
 
 ## 1. Project Identity & Links
 - **Project Name:** VeriGuard CCD
-- **Encode Club Project Page:** `https://www.encodeclub.com/my-programmes/concordium-trusted-agents-hackathon` (join code `fd525a8c`)
+- **Encode Club Project Page:** `https://www.encodeclub.com/my-programmes/concordium-trusted-agents-hackathon` (join code `fd525a8c`, track: `Make your Agents Accountable with Concordium`)
 - **Tagline:** Privacy-Preserving ZKP Accountability, CIS-8004 Reputation & Sponsored x402 Payment Gateway for Autonomous AI Agents on Concordium
 - **Public GitHub Repo:** `https://github.com/briantrivo/veriguard-ccd-agent`
 - **Live Interactive Web Demo (GitHub Pages):** `https://briantrivo.github.io/veriguard-ccd-agent/`
 - **Public YouTube Demo Video (`1920x1080`, `76.21s`, verified `oEmbed HTTP 200`):** `https://youtu.be/x4wY4eoYc38` (`https://www.youtube.com/watch?v=x4wY4eoYc38`)
 - **Local Demo Video Artifact:** `demo/veriguard_ccd_demo_1080p.mp4`
-- **CCDExplorer / CCDScan Testnet Link (Required on Encode Checkpoint 2):** `[PENDING_CONCORDIUM_WALLET_TX]`
+- **Finalized Concordium Testnet Account (`20,000 CCD` Testnet):** `4djBKEdaoKD1TgCuCamw6S6KxeRoGFahv1ayEgzDq6mpY5gV7R` (`https://ccdexplorer.io/testnet/account/4djBKEdaoKD1TgCuCamw6S6KxeRoGFahv1ayEgzDq6mpY5gV7R`)
+- **CredentialDeployment TX (Finalized):** `f11e55dce84755c76d76ea3338488ac6cb8bac0fd2c7c1b77df1fa9606b77889`
+- **Finalized `TransferWithMemo` TX (`1 CCD`, memo `VeriGuard-CCD|CIS-8004|github.com/briantrivo/veriguard-ccd-agent`):** `https://ccdexplorer.io/testnet/transaction/140995bcd7121bf1ee8537c545b975c53941edf5321b06b5442087e466e42ab2`
 
 ---
 
@@ -36,7 +38,7 @@
 5. **Live Concordium Testnet Connectivity (`src/concordiumClient.mjs`, `scripts/probe_testnet.mjs`):**
    Queries live Concordium Testnet telemetry directly from `wallet-proxy.testnet.concordium.com` (`/v0/global`, `/v1/ip_info` listing `Test IDP (Personal)`, `Digital Trust Solutions TestNet`, and `Dataspike`) and Testnet gRPC endpoints (`https://grpc.testnet.concordium.com:20000`).
 
-> **Honest Testnet Provisioning Note:** Automated CLI identity issuance against `https://id-verifier.testnet.concordium.com/api/submit` returned `302 -> identity/fail -> retrieve_failed ("Identity object has failed")`, so creating a funded Testnet identity/account and broadcasting an interactive Testnet memo/registration TX requires completing Concordium Browser Wallet / Test IDP verification interactively in the browser.
+> **Verified On-Chain Testnet Proof:** Provisioned a real Concordium Testnet identity via `Test IDP (Personal)`, deployed account `4djBKEdaoKD1TgCuCamw6S6KxeRoGFahv1ayEgzDq6mpY5gV7R` (`CredentialDeployment` TX `f11e55dce84755c76d76ea3338488ac6cb8bac0fd2c7c1b77df1fa9606b77889`), claimed 20,000 Testnet CCD faucet (`be15a25efb79740303e3479c554188f50c9d3a164d71b44b4748a815d6012f2a`), and finalized a `TransferWithMemo` transaction (`140995bcd7121bf1ee8537c545b975c53941edf5321b06b5442087e466e42ab2`, memo `VeriGuard-CCD|CIS-8004|github.com/briantrivo/veriguard-ccd-agent`) on `https://ccdexplorer.io/testnet/transaction/140995bcd7121bf1ee8537c545b975c53941edf5321b06b5442087e466e42ab2`.
 
 ---
 

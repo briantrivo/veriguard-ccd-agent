@@ -6,6 +6,8 @@
 
 Live Interactive Console (GitHub Pages): `https://briantrivo.github.io/veriguard-ccd-agent/`
 YouTube Demo Video (`76.21s`, 1080p): `https://youtu.be/x4wY4eoYc38`
+Finalized Concordium Testnet Memo TX (`CCDExplorer`): `https://ccdexplorer.io/testnet/transaction/140995bcd7121bf1ee8537c545b975c53941edf5321b06b5442087e466e42ab2`
+Finalized Concordium Testnet Account: `4djBKEdaoKD1TgCuCamw6S6KxeRoGFahv1ayEgzDq6mpY5gV7R` (`https://ccdexplorer.io/testnet/account/4djBKEdaoKD1TgCuCamw6S6KxeRoGFahv1ayEgzDq6mpY5gV7R`)
 Submission Pack: [ENCODE_SUBMISSION_PACK.md](./ENCODE_SUBMISSION_PACK.md)
 1080p Narrated Demo Video MP4: [demo/veriguard_ccd_demo_1080p.mp4](./demo/veriguard_ccd_demo_1080p.mp4) (rendered via `python demo/build_demo_video.py`)
 
